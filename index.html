@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21点扑克游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎰 21点扑克游戏</h1>
+        
+        <div class="game-info">
+            <div class="balance">
+                <span>💰 筹码: </span>
+                <span id="balance">1000</span>
+            </div>
+            <div class="bet-section">
+                <label>下注金额: </label>
+                <input type="number" id="bet-amount" min="10" max="1000" value="50" step="10">
+            </div>
+        </div>
+
+        <div class="game-board">
+            <!-- 庄家区域 -->
+            <div class="dealer-section">
+                <h2>🎩 庄家</h2>
+                <div class="score">
+                    <span>点数: </span>
+                    <span id="dealer-score">0</span>
+                </div>
+                <div id="dealer-cards" class="cards-container"></div>
+            </div>
+
+            <!-- 玩家区域 -->
+            <div class="player-section">
+                <h2>🙋 玩家</h2>
+                <div class="score">
+                    <span>点数: </span>
+                    <span id="player-score">0</span>
+                </div>
+                <div id="player-cards" class="cards-container"></div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">开始游戏</button>
+            <button id="hit-btn" class="btn btn-success" disabled>要牌</button>
+            <button id="stand-btn" class="btn btn-warning" disabled>停牌</button>
+            <button id="double-btn" class="btn btn-info" disabled>加倍</button>
+        </div>
+
+        <!-- 游戏消息 -->
+        <div id="message" class="message"></div>
+
+        <!-- 游戏统计 -->
+        <div class="stats">
+            <div class="stat-item">
+                <span>胜利: </span>
+                <span id="wins">0</span>
+            </div>
+            <div class="stat-item">
+                <span>失败: </span>
+                <span id="losses">0</span>
+            </div>
+            <div class="stat-item">
+                <span>平局: </span>
+                <span id="ties">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
